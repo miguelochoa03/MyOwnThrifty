@@ -1,0 +1,8 @@
+flask
+flask-sqlalchemy
+python-dotenv
+psycopg[binary]
+alembic
+gunicorn
+ruff
+robotframework

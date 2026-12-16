@@ -20,67 +20,104 @@ You own the look, the category names, and the wording. Version 1 is still a comp
 
 For each feature, write three things before moving on:
 
-1. **Requirement.** One testable behavior, numbered `REQ-1`, `REQ-2`, and so on, in `docs/requirements.md`.
-2. **Test case.** How to prove that requirement, numbered `TC-1`, in `docs/test-protocol.md`, including the expected result.
-3. **Implementation and automation.** The API and React screen for that requirement, then one automated test for that case.
+1. **Requirement** in `docs/requirements.md`, numbered `REQ-1`, `REQ-2`, and so on.
+2. **Test case** in `docs/test-protocol.md`, numbered `TC-1`, with the expected result.
+3. **Code and automation.** API change in `backend/`, screen change in `frontend/`, and one automated test in `tests/`.
 
-You play the product, development, and test roles. Use a small Git branch and a pull request for each requirement. When a test fails because the app is wrong, write a defect in `docs/defects/` with the steps, the expected result, and the actual result.
+Use a small Git branch and a pull request for each requirement. When a test fails because the app is wrong, write a defect in `docs/defects/` with the steps, the expected result, and the actual result.
 
-Building one requirement at a time is the normal way teams ship. Skipping the database, accounts, or tests would be the shortcut.
+## How the repo is organized
 
-## Tools
+Four areas, and they stay separate:
 
-| Layer | Choice | Role |
+| Area | Folder | What belongs there |
 | --- | --- | --- |
-| Website | React, TypeScript, and Vite | The pages people use in the browser |
-| API | Python and Flask | JSON only. Gunicorn serves it in Docker and in production |
-| Data | PostgreSQL | The same database locally and in the cloud |
-| Migrations | Alembic | Versioned changes to the database tables |
-| Photos | S3-compatible object storage | Listing images. Local development uses MinIO, which speaks the S3 API |
-| Accounts | Email, password hash, and a session cookie | Sign in, and only the owner can edit or delete a listing |
-| Local services | Docker Compose | Runs PostgreSQL and MinIO on your machine |
-| Tests | Robot Framework | Keyword-driven browser tests. Some cases use the Selenium library. Others use the Playwright library |
-| More tests | TypeScript with WebdriverIO or Cucumber | A second suite for a few of the same flows |
-| Quality checks | Ruff for Python, ESLint for TypeScript | Run in GitHub Actions with the tests |
-| Pipeline | GitHub Actions | Test on every push. Deploy only after the tests pass |
-| Cloud | Docker image on AWS, then the domain | HTTPS on MyOwnThrifty.com |
+| Product and test writing | `docs/` | Requirements, test cases, defect reports, test-run summaries |
+| Website | `frontend/` | React, TypeScript, CSS, and the Vite setup. This is the HTML, CSS, and JavaScript people see |
+| API and data | `backend/` | Flask, database models, Alembic migrations |
+| Test automation | `tests/` | Robot Framework in `tests/robot/`. The TypeScript browser suite in `tests/typescript/` |
 
-Work in WSL Ubuntu. GitHub Actions is the CI/CD tool for this repo because the project is hosted on GitHub. GitLab CI and Jenkins are other products that do the same job.
+Delivery files stay at the root or in `.github/`: `docker-compose.yml`, `Dockerfile`, `requirements.txt`, and `.github/workflows/`. Those start the local services, package the API, and run the checks.
+
+Do not put tests inside `frontend/` or `backend/`. Do not put React code in `backend/`. A requirement, the screen, the API, and the test for one feature should be findable in those four places.
+
+## Repository layout
+
+```text
+MyOwnThrifty/
+  frontend/                         React, TypeScript, CSS, Vite
+  backend/                          Flask JSON API
+    migrations/                     Alembic database changes
+  tests/
+    robot/                          Robot Framework tests
+    typescript/                     WebdriverIO or Cucumber tests
+  docs/
+    requirements.md                 REQ-1, REQ-2, ...
+    test-protocol.md                TC-1, TC-2, ... linked to a REQ
+    defects/                        One file per defect
+    test-reports/                   One file per test run
+  .github/workflows/tests.yml       Lint, test, save reports, then deploy
+  docker-compose.yml                Local PostgreSQL and MinIO
+  Dockerfile                        API image that AWS runs
+  requirements.txt                  Python dependencies
+  .env.example                      Variable names only. Real values stay in .env
+  README.md
+```
+
+`frontend/` and `backend/` are empty on purpose. Fill them in the build order below.
+
+## What you write, what runs it, and what reaches AWS
+
+The pages are HTML, CSS, and JavaScript. TypeScript and React are how you write them. The other tools run, store, test, or host that site. The same website and API go to AWS. AWS is the hosting layer, not a second app.
+
+| Piece | What it is | On AWS |
+| --- | --- | --- |
+| React, TypeScript, CSS | The screens | The built HTML, CSS, and JavaScript are deployed |
+| Vite | Turns the React app into those browser files and refreshes the page while you work | Stays on your machine and in GitHub Actions |
+| Python and Flask | The JSON API | Same code, running in Docker |
+| Gunicorn | Runs Flask for real users | Same program, inside the container |
+| PostgreSQL | Stores accounts and listings | Same database engine, hosted on AWS (RDS) |
+| Alembic | Applies table changes in order | Same migration files run against the cloud database |
+| MinIO | Stores photos locally with the S3 API | Replaced by Amazon S3. The upload code stays |
+| Docker | Packages the API | The image is what AWS runs |
+| Docker Compose | Starts PostgreSQL and MinIO on your computer | Stays local |
+| Password hash and session cookie | Sign-in, and only the owner can change a listing | Same code, served over HTTPS |
+| Git and GitHub | History and the remote repo | Stay on GitHub |
+| Ruff and ESLint | Check Python and TypeScript | Run in GitHub Actions |
+| Robot Framework | Browser tests with the Selenium library and the Playwright library | Run in GitHub Actions |
+| WebdriverIO or Cucumber | Second TypeScript browser suite | Runs in GitHub Actions |
+| GitHub Actions | Lint, test, save reports, deploy after a pass on main | The bridge from your laptop to AWS |
+| Domain and HTTPS | MyOwnThrifty.com | Cloud only |
+| IAM, networking, logs | Who can reach the servers, and where logs go | Cloud only. Learn these at deploy time |
 
 ## Architecture
 
 ```text
-React + TypeScript website
-   |
-   | JSON over HTTPS
-   v
-Flask API (Gunicorn)
-   |
-   +-- PostgreSQL
-   +-- S3-compatible photo storage
-```
+frontend/   React + TypeScript
+               |
+               | JSON over HTTPS
+               v
+backend/    Flask API, run by Gunicorn
+               |
+               +-- PostgreSQL
+               +-- photo storage (MinIO locally, S3 on AWS)
 
-Delivery path:
-
-```text
-Git push to GitHub
-   -> GitHub Actions
-   -> lint, then Robot Framework tests and TypeScript tests
-   -> save log.html, report.html, and other logs
-   -> if the tests pass, build a Docker image and deploy
+docs/       requirements, test cases, defects, run reports
+tests/      Robot Framework and the TypeScript suite
+.github/    runs tests, then deploys the Docker image
 ```
 
 ## Build order
 
 1. Write the requirements and test cases for accounts, browse, view, post, photo, and sold or delete.
 2. In Ubuntu, create a virtual environment and install the Python dependencies.
-3. Add Docker Compose for PostgreSQL and MinIO.
-4. Create the Flask JSON API, PostgreSQL models, and Alembic migrations.
-5. Create the React and TypeScript website with Vite. Screens call the API.
+3. Add `docker-compose.yml` for PostgreSQL and MinIO.
+4. Create the Flask JSON API, models, and Alembic migrations in `backend/`.
+5. Create the React and TypeScript website with Vite in `frontend/`. Screens call the API.
 6. Add accounts before posting is open to more than one person.
 7. Add photo upload through the S3-compatible storage.
-8. Automate the test cases in Robot Framework as each screen starts working.
-9. Add the TypeScript browser suite for a few of those same cases.
+8. Automate each new test case in `tests/robot/` as the screen starts working.
+9. Add `tests/typescript/` for a few of those same cases.
 10. Add `.github/workflows/tests.yml` so GitHub Actions runs lint and both suites and stores the reports.
 11. Write one defect report and one test-run summary.
 12. Deploy the Docker image to AWS and point MyOwnThrifty.com at it.
@@ -94,23 +131,12 @@ When `.github/workflows/tests.yml` exists, a run looks like this:
 1. You push a branch or open a pull request.
 2. GitHub starts a fresh Ubuntu runner.
 3. The runner checks out the code and installs Python, Node, and the dependencies.
-4. It starts PostgreSQL, MinIO, the Flask API, and the React website, then runs lint and both test suites.
+4. It starts PostgreSQL, MinIO, the Flask API, and the React website, then runs Ruff, ESLint, and both test suites.
 5. It uploads the logs and HTML reports as artifacts.
 6. The commit shows a green check or a red failure.
 7. A passing run on the main branch can build the Docker image and deploy it. The Flask development server stays on your machine.
 
-Secrets stay in GitHub's secret settings, not in the workflow file.
-
-## Test engineer checklist
-
-| Skill | Where it will live |
-| --- | --- |
-| Requirements and test cases | `docs/requirements.md` and `docs/test-protocol.md` |
-| Robot Framework, Selenium, and Playwright | `tests/robot/` |
-| TypeScript browser tests | `tests/typescript/` |
-| CI/CD results | `.github/workflows/tests.yml` and the saved reports |
-| Defects | `docs/defects/` |
-| Test-run summary | `docs/test-reports/` |
+Secrets stay in GitHub's secret settings, not in the workflow file. Work in WSL Ubuntu. GitLab CI and Jenkins are other CI/CD products. This repo uses GitHub Actions because it is hosted on GitHub.
 
 ## Local setup
 
@@ -124,23 +150,3 @@ pip install -r requirements.txt
 ```
 
 Copy `.env.example` to `.env` and keep `.env` out of Git. The Flask, Vite, and Docker Compose commands will go here after those files exist.
-
-## Repository layout
-
-```text
-MyOwnThrifty/
-  backend/                 Flask JSON API, models, and Alembic migrations
-  frontend/                React, TypeScript, and Vite
-  tests/robot/             Robot Framework tests
-  tests/typescript/        TypeScript browser tests
-  docs/requirements.md
-  docs/test-protocol.md
-  docs/defects/
-  docs/test-reports/
-  docker-compose.yml       PostgreSQL and MinIO
-  .github/workflows/tests.yml
-  requirements.txt
-  README.md
-```
-
-`backend/` is empty on purpose. Build it from the requirements above.
