@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<robot generator="Robot 7.5.1 (Python 3.12.3 on linux)" generated="2026-12-26T19:53:04.721475" rpa="false" schemaversion="5">
+<robot generator="Robot 7.5.1 (Python 3.12.3 on linux)" generated="2026-12-26T22:29:34.039332" rpa="false" schemaversion="5">
 <suite id="s1" name="Listings" source="/mnt/c/Users/Anthony/!projects/MyOwnThrifty/tests/robot/listings.robot">
 <test id="s1-t1" name="TC-1 GET Listings With No Login" line="19">
 <kw name="Create Session" owner="RequestsLibrary">
-<msg time="2026-12-26T19:53:04.896930" level="INFO">Creating Session using : alias=api, url=http://127.0.0.1:5000, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<msg time="2026-12-26T22:29:35.239227" level="INFO">Creating Session using : alias=api, url=http://127.0.0.1:5000, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
 <arg>api</arg>
 <arg>${BASE_URL}</arg>
 <doc>Create Session: create a HTTP session to a server</doc>
-<status status="PASS" start="2026-12-26T19:53:04.896772" elapsed="0.000293"/>
+<status status="PASS" start="2026-12-26T22:29:35.239059" elapsed="0.000320"/>
 </kw>
 <kw name="GET On Session" owner="RequestsLibrary">
-<msg time="2026-12-26T19:53:04.902109" level="INFO">GET Request : url=http://127.0.0.1:5000/listings 
+<msg time="2026-12-26T22:29:35.244331" level="INFO">GET Request : url=http://127.0.0.1:5000/listings 
  path_url=/listings 
  headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
  body=None 
  </msg>
-<msg time="2026-12-26T19:53:04.902204" level="INFO">GET Response : url=http://127.0.0.1:5000/listings 
+<msg time="2026-12-26T22:29:35.244424" level="INFO">GET Response : url=http://127.0.0.1:5000/listings 
  status=200, reason=OK 
- headers={'Server': 'Werkzeug/3.1.9 Python/3.12.3', 'Date': 'Sun, 27 Dec 2026 03:53:04 GMT', 'Content-Type': 'application/json', 'Content-Length': '331', 'Connection': 'close'} 
+ headers={'Server': 'Werkzeug/3.1.9 Python/3.12.3', 'Date': 'Sun, 27 Dec 2026 06:29:35 GMT', 'Content-Type': 'application/json', 'Content-Length': '331', 'Connection': 'close'} 
  body=[
   {
     "city": "San Diego",
@@ -40,39 +40,39 @@
 ]
  
  </msg>
-<msg time="2026-12-26T19:53:04.902277" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<msg time="2026-12-26T22:29:35.244520" level="INFO">${response} = &lt;Response [200]&gt;</msg>
 <var>${response}</var>
 <arg>api</arg>
 <arg>/listings</arg>
 <doc>Sends a GET request on a previously created HTTP Session.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.897256" elapsed="0.005036"/>
+<status status="PASS" start="2026-12-26T22:29:35.239557" elapsed="0.004982"/>
 </kw>
 <kw name="Status Should Be" owner="RequestsLibrary">
 <arg>200</arg>
 <arg>${response}</arg>
 <doc>Fails if response status code is different than the expected.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.902539" elapsed="0.000237"/>
+<status status="PASS" start="2026-12-26T22:29:35.244746" elapsed="0.000267"/>
 </kw>
-<status status="PASS" start="2026-12-26T19:53:04.895955" elapsed="0.007009"/>
+<status status="PASS" start="2026-12-26T22:29:35.238369" elapsed="0.006780"/>
 </test>
 <test id="s1-t2" name="TC-1 Confirm Every Listing Returned Is In Database" line="24">
 <kw name="Get Listings From API">
 <kw name="Create Session" owner="RequestsLibrary">
-<msg time="2026-12-26T19:53:04.903968" level="INFO">Creating Session using : alias=api, url=http://127.0.0.1:5000, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<msg time="2026-12-26T22:29:35.246155" level="INFO">Creating Session using : alias=api, url=http://127.0.0.1:5000, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
 <arg>api</arg>
 <arg>${BASE_URL}</arg>
 <doc>Create Session: create a HTTP session to a server</doc>
-<status status="PASS" start="2026-12-26T19:53:04.903896" elapsed="0.000150"/>
+<status status="PASS" start="2026-12-26T22:29:35.246065" elapsed="0.000192"/>
 </kw>
 <kw name="GET On Session" owner="RequestsLibrary">
-<msg time="2026-12-26T19:53:04.907523" level="INFO">GET Request : url=http://127.0.0.1:5000/listings 
+<msg time="2026-12-26T22:29:35.248831" level="INFO">GET Request : url=http://127.0.0.1:5000/listings 
  path_url=/listings 
  headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
  body=None 
  </msg>
-<msg time="2026-12-26T19:53:04.907576" level="INFO">GET Response : url=http://127.0.0.1:5000/listings 
+<msg time="2026-12-26T22:29:35.248880" level="INFO">GET Response : url=http://127.0.0.1:5000/listings 
  status=200, reason=OK 
- headers={'Server': 'Werkzeug/3.1.9 Python/3.12.3', 'Date': 'Sun, 27 Dec 2026 03:53:04 GMT', 'Content-Type': 'application/json', 'Content-Length': '331', 'Connection': 'close'} 
+ headers={'Server': 'Werkzeug/3.1.9 Python/3.12.3', 'Date': 'Sun, 27 Dec 2026 06:29:35 GMT', 'Content-Type': 'application/json', 'Content-Length': '331', 'Connection': 'close'} 
  body=[
   {
     "city": "San Diego",
@@ -95,38 +95,38 @@
 ]
  
  </msg>
-<msg time="2026-12-26T19:53:04.907649" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<msg time="2026-12-26T22:29:35.248954" level="INFO">${response} = &lt;Response [200]&gt;</msg>
 <var>${response}</var>
 <arg>api</arg>
 <arg>/listings</arg>
 <doc>Sends a GET request on a previously created HTTP Session.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.904109" elapsed="0.003554"/>
+<status status="PASS" start="2026-12-26T22:29:35.246333" elapsed="0.002636"/>
 </kw>
 <kw name="Status Should Be" owner="RequestsLibrary">
 <arg>200</arg>
 <arg>${response}</arg>
 <doc>Fails if response status code is different than the expected.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.907755" elapsed="0.000136"/>
+<status status="PASS" start="2026-12-26T22:29:35.249058" elapsed="0.000113"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-12-26T19:53:04.908299" level="INFO">${listings} = [{'city': 'San Diego', 'condition': 'good', 'id': 1, 'price': 18.0, 'size': 'M', 'status': 'available', 'title': 'Blue denim jacket'}, {'city': 'San Diego', 'condition': 'fair', 'id': 2, 'price': 25.0...</msg>
+<msg time="2026-12-26T22:29:35.249524" level="INFO">${listings} = [{'city': 'San Diego', 'condition': 'good', 'id': 1, 'price': 18.0, 'size': 'M', 'status': 'available', 'title': 'Blue denim jacket'}, {'city': 'San Diego', 'condition': 'fair', 'id': 2, 'price': 25.0...</msg>
 <var>${listings}</var>
 <arg>${response.json()}</arg>
 <doc>Returns the given values which can then be assigned to a variable.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.907973" elapsed="0.000342"/>
+<status status="PASS" start="2026-12-26T22:29:35.249242" elapsed="0.000300"/>
 </kw>
 <return>
 <value>${listings}</value>
-<status status="PASS" start="2026-12-26T19:53:04.908349" elapsed="0.000047"/>
+<status status="PASS" start="2026-12-26T22:29:35.249576" elapsed="0.000033"/>
 </return>
-<msg time="2026-12-26T19:53:04.908504" level="INFO">${api_listings} = [{'city': 'San Diego', 'condition': 'good', 'id': 1, 'price': 18.0, 'size': 'M', 'status': 'available', 'title': 'Blue denim jacket'}, {'city': 'San Diego', 'condition': 'fair', 'id': 2, 'price': 25.0...</msg>
+<msg time="2026-12-26T22:29:35.249700" level="INFO">${api_listings} = [{'city': 'San Diego', 'condition': 'good', 'id': 1, 'price': 18.0, 'size': 'M', 'status': 'available', 'title': 'Blue denim jacket'}, {'city': 'San Diego', 'condition': 'fair', 'id': 2, 'price': 25.0...</msg>
 <var>${api_listings}</var>
-<status status="PASS" start="2026-12-26T19:53:04.903707" elapsed="0.004811"/>
+<status status="PASS" start="2026-12-26T22:29:35.245749" elapsed="0.003966"/>
 </kw>
 <kw name="Get Listings From Database" owner="db_listings">
-<msg time="2026-12-26T19:53:04.931345" level="INFO">${db_listings} = [{'id': 1, 'title': 'Blue denim jacket', 'price': 18.0, 'size': 'M', 'condition': 'good', 'city': 'San Diego', 'status': 'available'}, {'id': 2, 'title': 'Black sneakers', 'price': 25.0, 'size': '9', ...</msg>
+<msg time="2026-12-26T22:29:35.259454" level="INFO">${db_listings} = [{'id': 1, 'title': 'Blue denim jacket', 'price': 18.0, 'size': 'M', 'condition': 'good', 'city': 'San Diego', 'status': 'available'}, {'id': 2, 'title': 'Black sneakers', 'price': 25.0, 'size': '9', ...</msg>
 <var>${db_listings}</var>
-<status status="PASS" start="2026-12-26T19:53:04.908827" elapsed="0.022564"/>
+<status status="PASS" start="2026-12-26T22:29:35.249838" elapsed="0.009645"/>
 </kw>
 <for flavor="IN">
 <iter>
@@ -134,45 +134,45 @@
 <arg>${db_listings}</arg>
 <arg>${item}</arg>
 <doc>Fails if the `value` is not found from `list`.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.931998" elapsed="0.000289"/>
+<status status="PASS" start="2026-12-26T22:29:35.259901" elapsed="0.000265"/>
 </kw>
 <var name="${item}">{'city': 'San Diego', 'condition': 'good', 'id': 1, 'price': 18.0, 'size': 'M', 'status': 'available', 'title': 'Blue denim jacket'}</var>
-<status status="PASS" start="2026-12-26T19:53:04.931896" elapsed="0.000422"/>
+<status status="PASS" start="2026-12-26T22:29:35.259738" elapsed="0.000460"/>
 </iter>
 <iter>
 <kw name="List Should Contain Value" owner="Collections">
 <arg>${db_listings}</arg>
 <arg>${item}</arg>
 <doc>Fails if the `value` is not found from `list`.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.932459" elapsed="0.000130"/>
+<status status="PASS" start="2026-12-26T22:29:35.260328" elapsed="0.000141"/>
 </kw>
 <var name="${item}">{'city': 'San Diego', 'condition': 'fair', 'id': 2, 'price': 25.0, 'size': '9', 'status': 'sold', 'title': 'Black sneakers'}</var>
-<status status="PASS" start="2026-12-26T19:53:04.932397" elapsed="0.000215"/>
+<status status="PASS" start="2026-12-26T22:29:35.260269" elapsed="0.000222"/>
 </iter>
 <var>${item}</var>
 <value>@{api_listings}</value>
-<status status="PASS" start="2026-12-26T19:53:04.931686" elapsed="0.000945"/>
+<status status="PASS" start="2026-12-26T22:29:35.259595" elapsed="0.000913"/>
 </for>
-<status status="PASS" start="2026-12-26T19:53:04.903367" elapsed="0.029535"/>
+<status status="PASS" start="2026-12-26T22:29:35.245349" elapsed="0.015280"/>
 </test>
 <test id="s1-t3" name="TC-1 Confirm API Did Not Leave Out A Row In Database" line="31">
 <kw name="Get Listings From API">
 <kw name="Create Session" owner="RequestsLibrary">
-<msg time="2026-12-26T19:53:04.934036" level="INFO">Creating Session using : alias=api, url=http://127.0.0.1:5000, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<msg time="2026-12-26T22:29:35.262197" level="INFO">Creating Session using : alias=api, url=http://127.0.0.1:5000, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
 <arg>api</arg>
 <arg>${BASE_URL}</arg>
 <doc>Create Session: create a HTTP session to a server</doc>
-<status status="PASS" start="2026-12-26T19:53:04.933955" elapsed="0.000179"/>
+<status status="PASS" start="2026-12-26T22:29:35.262106" elapsed="0.000182"/>
 </kw>
 <kw name="GET On Session" owner="RequestsLibrary">
-<msg time="2026-12-26T19:53:04.938168" level="INFO">GET Request : url=http://127.0.0.1:5000/listings 
+<msg time="2026-12-26T22:29:35.264996" level="INFO">GET Request : url=http://127.0.0.1:5000/listings 
  path_url=/listings 
  headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
  body=None 
  </msg>
-<msg time="2026-12-26T19:53:04.938330" level="INFO">GET Response : url=http://127.0.0.1:5000/listings 
+<msg time="2026-12-26T22:29:35.266235" level="INFO">GET Response : url=http://127.0.0.1:5000/listings 
  status=200, reason=OK 
- headers={'Server': 'Werkzeug/3.1.9 Python/3.12.3', 'Date': 'Sun, 27 Dec 2026 03:53:04 GMT', 'Content-Type': 'application/json', 'Content-Length': '331', 'Connection': 'close'} 
+ headers={'Server': 'Werkzeug/3.1.9 Python/3.12.3', 'Date': 'Sun, 27 Dec 2026 06:29:35 GMT', 'Content-Type': 'application/json', 'Content-Length': '331', 'Connection': 'close'} 
  body=[
   {
     "city": "San Diego",
@@ -195,38 +195,38 @@
 ]
  
  </msg>
-<msg time="2026-12-26T19:53:04.938443" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<msg time="2026-12-26T22:29:35.266314" level="INFO">${response} = &lt;Response [200]&gt;</msg>
 <var>${response}</var>
 <arg>api</arg>
 <arg>/listings</arg>
 <doc>Sends a GET request on a previously created HTTP Session.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.934204" elapsed="0.004266"/>
+<status status="PASS" start="2026-12-26T22:29:35.262348" elapsed="0.003980"/>
 </kw>
 <kw name="Status Should Be" owner="RequestsLibrary">
 <arg>200</arg>
 <arg>${response}</arg>
 <doc>Fails if response status code is different than the expected.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.938600" elapsed="0.000148"/>
+<status status="PASS" start="2026-12-26T22:29:35.266409" elapsed="0.000095"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-12-26T19:53:04.939086" level="INFO">${listings} = [{'city': 'San Diego', 'condition': 'good', 'id': 1, 'price': 18.0, 'size': 'M', 'status': 'available', 'title': 'Blue denim jacket'}, {'city': 'San Diego', 'condition': 'fair', 'id': 2, 'price': 25.0...</msg>
+<msg time="2026-12-26T22:29:35.266793" level="INFO">${listings} = [{'city': 'San Diego', 'condition': 'good', 'id': 1, 'price': 18.0, 'size': 'M', 'status': 'available', 'title': 'Blue denim jacket'}, {'city': 'San Diego', 'condition': 'fair', 'id': 2, 'price': 25.0...</msg>
 <var>${listings}</var>
 <arg>${response.json()}</arg>
 <doc>Returns the given values which can then be assigned to a variable.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.938816" elapsed="0.000288"/>
+<status status="PASS" start="2026-12-26T22:29:35.266560" elapsed="0.000247"/>
 </kw>
 <return>
 <value>${listings}</value>
-<status status="PASS" start="2026-12-26T19:53:04.939136" elapsed="0.000031"/>
+<status status="PASS" start="2026-12-26T22:29:35.266833" elapsed="0.000026"/>
 </return>
-<msg time="2026-12-26T19:53:04.939253" level="INFO">${api_listings} = [{'city': 'San Diego', 'condition': 'good', 'id': 1, 'price': 18.0, 'size': 'M', 'status': 'available', 'title': 'Blue denim jacket'}, {'city': 'San Diego', 'condition': 'fair', 'id': 2, 'price': 25.0...</msg>
+<msg time="2026-12-26T22:29:35.266965" level="INFO">${api_listings} = [{'city': 'San Diego', 'condition': 'good', 'id': 1, 'price': 18.0, 'size': 'M', 'status': 'available', 'title': 'Blue denim jacket'}, {'city': 'San Diego', 'condition': 'fair', 'id': 2, 'price': 25.0...</msg>
 <var>${api_listings}</var>
-<status status="PASS" start="2026-12-26T19:53:04.933621" elapsed="0.005646"/>
+<status status="PASS" start="2026-12-26T22:29:35.261113" elapsed="0.005866"/>
 </kw>
 <kw name="Get Listings From Database" owner="db_listings">
-<msg time="2026-12-26T19:53:04.956242" level="INFO">${db_listings} = [{'id': 1, 'title': 'Blue denim jacket', 'price': 18.0, 'size': 'M', 'condition': 'good', 'city': 'San Diego', 'status': 'available'}, {'id': 2, 'title': 'Black sneakers', 'price': 25.0, 'size': '9', ...</msg>
+<msg time="2026-12-26T22:29:35.274085" level="INFO">${db_listings} = [{'id': 1, 'title': 'Blue denim jacket', 'price': 18.0, 'size': 'M', 'condition': 'good', 'city': 'San Diego', 'status': 'available'}, {'id': 2, 'title': 'Black sneakers', 'price': 25.0, 'size': '9', ...</msg>
 <var>${db_listings}</var>
-<status status="PASS" start="2026-12-26T19:53:04.939499" elapsed="0.016896"/>
+<status status="PASS" start="2026-12-26T22:29:35.267154" elapsed="0.006957"/>
 </kw>
 <for flavor="IN">
 <iter>
@@ -234,44 +234,44 @@
 <arg>${api_listings}</arg>
 <arg>${item}</arg>
 <doc>Fails if the `value` is not found from `list`.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.957343" elapsed="0.000182"/>
+<status status="PASS" start="2026-12-26T22:29:35.274398" elapsed="0.000135"/>
 </kw>
 <var name="${item}">{'id': 1, 'title': 'Blue denim jacket', 'price': 18.0, 'size': 'M', 'condition': 'good', 'city': 'San Diego', 'status': 'available'}</var>
-<status status="PASS" start="2026-12-26T19:53:04.957180" elapsed="0.000374"/>
+<status status="PASS" start="2026-12-26T22:29:35.274330" elapsed="0.000226"/>
 </iter>
 <iter>
 <kw name="List Should Contain Value" owner="Collections">
 <arg>${api_listings}</arg>
 <arg>${item}</arg>
 <doc>Fails if the `value` is not found from `list`.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.957667" elapsed="0.000091"/>
+<status status="PASS" start="2026-12-26T22:29:35.274651" elapsed="0.000090"/>
 </kw>
 <var name="${item}">{'id': 2, 'title': 'Black sneakers', 'price': 25.0, 'size': '9', 'condition': 'fair', 'city': 'San Diego', 'status': 'sold'}</var>
-<status status="PASS" start="2026-12-26T19:53:04.957615" elapsed="0.000160"/>
+<status status="PASS" start="2026-12-26T22:29:35.274605" elapsed="0.000155"/>
 </iter>
 <var>${item}</var>
 <value>@{db_listings}</value>
-<status status="PASS" start="2026-12-26T19:53:04.956975" elapsed="0.000814"/>
+<status status="PASS" start="2026-12-26T22:29:35.274218" elapsed="0.000557"/>
 </for>
-<status status="PASS" start="2026-12-26T19:53:04.933301" elapsed="0.024726"/>
+<status status="PASS" start="2026-12-26T22:29:35.260808" elapsed="0.014039"/>
 </test>
 <test id="s1-t4" name="TC-1 GET Listings Returns Required Fields" line="38">
 <kw name="Create Session" owner="RequestsLibrary">
-<msg time="2026-12-26T19:53:04.958806" level="INFO">Creating Session using : alias=api, url=http://127.0.0.1:5000, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<msg time="2026-12-26T22:29:35.275197" level="INFO">Creating Session using : alias=api, url=http://127.0.0.1:5000, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
 <arg>api</arg>
 <arg>${BASE_URL}</arg>
 <doc>Create Session: create a HTTP session to a server</doc>
-<status status="PASS" start="2026-12-26T19:53:04.958726" elapsed="0.000169"/>
+<status status="PASS" start="2026-12-26T22:29:35.275116" elapsed="0.000859"/>
 </kw>
 <kw name="GET On Session" owner="RequestsLibrary">
-<msg time="2026-12-26T19:53:04.962754" level="INFO">GET Request : url=http://127.0.0.1:5000/listings 
+<msg time="2026-12-26T22:29:35.279023" level="INFO">GET Request : url=http://127.0.0.1:5000/listings 
  path_url=/listings 
  headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
  body=None 
  </msg>
-<msg time="2026-12-26T19:53:04.962799" level="INFO">GET Response : url=http://127.0.0.1:5000/listings 
+<msg time="2026-12-26T22:29:35.279071" level="INFO">GET Response : url=http://127.0.0.1:5000/listings 
  status=200, reason=OK 
- headers={'Server': 'Werkzeug/3.1.9 Python/3.12.3', 'Date': 'Sun, 27 Dec 2026 03:53:04 GMT', 'Content-Type': 'application/json', 'Content-Length': '331', 'Connection': 'close'} 
+ headers={'Server': 'Werkzeug/3.1.9 Python/3.12.3', 'Date': 'Sun, 27 Dec 2026 06:29:35 GMT', 'Content-Type': 'application/json', 'Content-Length': '331', 'Connection': 'close'} 
  body=[
   {
     "city": "San Diego",
@@ -294,31 +294,31 @@
 ]
  
  </msg>
-<msg time="2026-12-26T19:53:04.962864" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<msg time="2026-12-26T22:29:35.279139" level="INFO">${response} = &lt;Response [200]&gt;</msg>
 <var>${response}</var>
 <arg>api</arg>
 <arg>/listings</arg>
 <doc>Sends a GET request on a previously created HTTP Session.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.959051" elapsed="0.003827"/>
+<status status="PASS" start="2026-12-26T22:29:35.276131" elapsed="0.003022"/>
 </kw>
 <kw name="Status Should Be" owner="RequestsLibrary">
 <arg>200</arg>
 <arg>${response}</arg>
 <doc>Fails if response status code is different than the expected.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.963068" elapsed="0.000183"/>
+<status status="PASS" start="2026-12-26T22:29:35.279306" elapsed="0.000122"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-12-26T19:53:04.963798" level="INFO">${listings} = [{'city': 'San Diego', 'condition': 'good', 'id': 1, 'price': 18.0, 'size': 'M', 'status': 'available', 'title': 'Blue denim jacket'}, {'city': 'San Diego', 'condition': 'fair', 'id': 2, 'price': 25.0...</msg>
+<msg time="2026-12-26T22:29:35.279829" level="INFO">${listings} = [{'city': 'San Diego', 'condition': 'good', 'id': 1, 'price': 18.0, 'size': 'M', 'status': 'available', 'title': 'Blue denim jacket'}, {'city': 'San Diego', 'condition': 'fair', 'id': 2, 'price': 25.0...</msg>
 <var>${listings}</var>
 <arg>${response.json()}</arg>
 <doc>Returns the given values which can then be assigned to a variable.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.963468" elapsed="0.000348"/>
+<status status="PASS" start="2026-12-26T22:29:35.279544" elapsed="0.000302"/>
 </kw>
 <kw name="Should Not Be Empty" owner="BuiltIn">
-<msg time="2026-12-26T19:53:04.964290" level="INFO">Length is 2.</msg>
+<msg time="2026-12-26T22:29:35.280218" level="INFO">Length is 2.</msg>
 <arg>${listings}</arg>
 <doc>Verifies that the given item is not empty.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.963994" elapsed="0.000327"/>
+<status status="PASS" start="2026-12-26T22:29:35.279943" elapsed="0.000310"/>
 </kw>
 <for flavor="IN">
 <iter>
@@ -326,117 +326,117 @@
 <arg>${item}</arg>
 <arg>city</arg>
 <doc>Fails if `key` is not found from `dictionary`.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.964585" elapsed="0.000092"/>
+<status status="PASS" start="2026-12-26T22:29:35.280505" elapsed="0.000088"/>
 </kw>
 <kw name="Dictionary Should Contain Key" owner="Collections">
 <arg>${item}</arg>
 <arg>condition</arg>
 <doc>Fails if `key` is not found from `dictionary`.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.964734" elapsed="0.000079"/>
+<status status="PASS" start="2026-12-26T22:29:35.280648" elapsed="0.000066"/>
 </kw>
 <kw name="Dictionary Should Contain Key" owner="Collections">
 <arg>${item}</arg>
 <arg>id</arg>
 <doc>Fails if `key` is not found from `dictionary`.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.964868" elapsed="0.000066"/>
+<status status="PASS" start="2026-12-26T22:29:35.280764" elapsed="0.000453"/>
 </kw>
 <kw name="Dictionary Should Contain Key" owner="Collections">
 <arg>${item}</arg>
 <arg>price</arg>
 <doc>Fails if `key` is not found from `dictionary`.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.964980" elapsed="0.000185"/>
+<status status="PASS" start="2026-12-26T22:29:35.281296" elapsed="0.000213"/>
 </kw>
 <kw name="Dictionary Should Contain Key" owner="Collections">
 <arg>${item}</arg>
 <arg>size</arg>
 <doc>Fails if `key` is not found from `dictionary`.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.965247" elapsed="0.000087"/>
+<status status="PASS" start="2026-12-26T22:29:35.281574" elapsed="0.000171"/>
 </kw>
 <kw name="Dictionary Should Contain Key" owner="Collections">
 <arg>${item}</arg>
 <arg>status</arg>
 <doc>Fails if `key` is not found from `dictionary`.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.965392" elapsed="0.000061"/>
+<status status="PASS" start="2026-12-26T22:29:35.281906" elapsed="0.000102"/>
 </kw>
 <kw name="Dictionary Should Contain Key" owner="Collections">
 <arg>${item}</arg>
 <arg>title</arg>
 <doc>Fails if `key` is not found from `dictionary`.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.965531" elapsed="0.000055"/>
+<status status="PASS" start="2026-12-26T22:29:35.283861" elapsed="0.000095"/>
 </kw>
 <var name="${item}">{'city': 'San Diego', 'condition': 'good', 'id': 1, 'price': 18.0, 'size': 'M', 'status': 'available', 'title': 'Blue denim jacket'}</var>
-<status status="PASS" start="2026-12-26T19:53:04.964533" elapsed="0.001068"/>
+<status status="PASS" start="2026-12-26T22:29:35.280454" elapsed="0.003524"/>
 </iter>
 <iter>
 <kw name="Dictionary Should Contain Key" owner="Collections">
 <arg>${item}</arg>
 <arg>city</arg>
 <doc>Fails if `key` is not found from `dictionary`.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.965694" elapsed="0.000051"/>
+<status status="PASS" start="2026-12-26T22:29:35.284100" elapsed="0.000075"/>
 </kw>
 <kw name="Dictionary Should Contain Key" owner="Collections">
 <arg>${item}</arg>
 <arg>condition</arg>
 <doc>Fails if `key` is not found from `dictionary`.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.965783" elapsed="0.000054"/>
+<status status="PASS" start="2026-12-26T22:29:35.284226" elapsed="0.000066"/>
 </kw>
 <kw name="Dictionary Should Contain Key" owner="Collections">
 <arg>${item}</arg>
 <arg>id</arg>
 <doc>Fails if `key` is not found from `dictionary`.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.965875" elapsed="0.000048"/>
+<status status="PASS" start="2026-12-26T22:29:35.284342" elapsed="0.000067"/>
 </kw>
 <kw name="Dictionary Should Contain Key" owner="Collections">
 <arg>${item}</arg>
 <arg>price</arg>
 <doc>Fails if `key` is not found from `dictionary`.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.965960" elapsed="0.000048"/>
+<status status="PASS" start="2026-12-26T22:29:35.284456" elapsed="0.000061"/>
 </kw>
 <kw name="Dictionary Should Contain Key" owner="Collections">
 <arg>${item}</arg>
 <arg>size</arg>
 <doc>Fails if `key` is not found from `dictionary`.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.966050" elapsed="0.000055"/>
+<status status="PASS" start="2026-12-26T22:29:35.284562" elapsed="0.000055"/>
 </kw>
 <kw name="Dictionary Should Contain Key" owner="Collections">
 <arg>${item}</arg>
 <arg>status</arg>
 <doc>Fails if `key` is not found from `dictionary`.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.966149" elapsed="0.000055"/>
+<status status="PASS" start="2026-12-26T22:29:35.284661" elapsed="0.000055"/>
 </kw>
 <kw name="Dictionary Should Contain Key" owner="Collections">
 <arg>${item}</arg>
 <arg>title</arg>
 <doc>Fails if `key` is not found from `dictionary`.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.966269" elapsed="0.000119"/>
+<status status="PASS" start="2026-12-26T22:29:35.284763" elapsed="0.000057"/>
 </kw>
 <var name="${item}">{'city': 'San Diego', 'condition': 'fair', 'id': 2, 'price': 25.0, 'size': '9', 'status': 'sold', 'title': 'Black sneakers'}</var>
-<status status="PASS" start="2026-12-26T19:53:04.965659" elapsed="0.000769"/>
+<status status="PASS" start="2026-12-26T22:29:35.284054" elapsed="0.000781"/>
 </iter>
 <var>${item}</var>
 <value>@{listings}</value>
-<status status="PASS" start="2026-12-26T19:53:04.964414" elapsed="0.002038"/>
+<status status="PASS" start="2026-12-26T22:29:35.280321" elapsed="0.004531"/>
 </for>
-<status status="PASS" start="2026-12-26T19:53:04.958462" elapsed="0.008169"/>
+<status status="PASS" start="2026-12-26T22:29:35.274943" elapsed="0.010022"/>
 </test>
 <test id="s1-t5" name="TC-2 Listing Fields Have Required Types And Values" line="56">
 <kw name="Get Listings From API">
 <kw name="Create Session" owner="RequestsLibrary">
-<msg time="2026-12-26T19:53:04.967730" level="INFO">Creating Session using : alias=api, url=http://127.0.0.1:5000, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<msg time="2026-12-26T22:29:35.285806" level="INFO">Creating Session using : alias=api, url=http://127.0.0.1:5000, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
 <arg>api</arg>
 <arg>${BASE_URL}</arg>
 <doc>Create Session: create a HTTP session to a server</doc>
-<status status="PASS" start="2026-12-26T19:53:04.967625" elapsed="0.000203"/>
+<status status="PASS" start="2026-12-26T22:29:35.285637" elapsed="0.000325"/>
 </kw>
 <kw name="GET On Session" owner="RequestsLibrary">
-<msg time="2026-12-26T19:53:04.971625" level="INFO">GET Request : url=http://127.0.0.1:5000/listings 
+<msg time="2026-12-26T22:29:35.288668" level="INFO">GET Request : url=http://127.0.0.1:5000/listings 
  path_url=/listings 
  headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
  body=None 
  </msg>
-<msg time="2026-12-26T19:53:04.971674" level="INFO">GET Response : url=http://127.0.0.1:5000/listings 
+<msg time="2026-12-26T22:29:35.288713" level="INFO">GET Response : url=http://127.0.0.1:5000/listings 
  status=200, reason=OK 
- headers={'Server': 'Werkzeug/3.1.9 Python/3.12.3', 'Date': 'Sun, 27 Dec 2026 03:53:04 GMT', 'Content-Type': 'application/json', 'Content-Length': '331', 'Connection': 'close'} 
+ headers={'Server': 'Werkzeug/3.1.9 Python/3.12.3', 'Date': 'Sun, 27 Dec 2026 06:29:35 GMT', 'Content-Type': 'application/json', 'Content-Length': '331', 'Connection': 'close'} 
  body=[
   {
     "city": "San Diego",
@@ -459,39 +459,39 @@
 ]
  
  </msg>
-<msg time="2026-12-26T19:53:04.971821" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<msg time="2026-12-26T22:29:35.288777" level="INFO">${response} = &lt;Response [200]&gt;</msg>
 <var>${response}</var>
 <arg>api</arg>
 <arg>/listings</arg>
 <doc>Sends a GET request on a previously created HTTP Session.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.967889" elapsed="0.003957"/>
+<status status="PASS" start="2026-12-26T22:29:35.286035" elapsed="0.002756"/>
 </kw>
 <kw name="Status Should Be" owner="RequestsLibrary">
 <arg>200</arg>
 <arg>${response}</arg>
 <doc>Fails if response status code is different than the expected.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.971960" elapsed="0.000153"/>
+<status status="PASS" start="2026-12-26T22:29:35.288873" elapsed="0.000099"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-12-26T19:53:04.972453" level="INFO">${listings} = [{'city': 'San Diego', 'condition': 'good', 'id': 1, 'price': 18.0, 'size': 'M', 'status': 'available', 'title': 'Blue denim jacket'}, {'city': 'San Diego', 'condition': 'fair', 'id': 2, 'price': 25.0...</msg>
+<msg time="2026-12-26T22:29:35.289276" level="INFO">${listings} = [{'city': 'San Diego', 'condition': 'good', 'id': 1, 'price': 18.0, 'size': 'M', 'status': 'available', 'title': 'Blue denim jacket'}, {'city': 'San Diego', 'condition': 'fair', 'id': 2, 'price': 25.0...</msg>
 <var>${listings}</var>
 <arg>${response.json()}</arg>
 <doc>Returns the given values which can then be assigned to a variable.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.972192" elapsed="0.000277"/>
+<status status="PASS" start="2026-12-26T22:29:35.289035" elapsed="0.000256"/>
 </kw>
 <return>
 <value>${listings}</value>
-<status status="PASS" start="2026-12-26T19:53:04.972500" elapsed="0.000024"/>
+<status status="PASS" start="2026-12-26T22:29:35.289319" elapsed="0.000025"/>
 </return>
-<msg time="2026-12-26T19:53:04.972596" level="INFO">${api_listings} = [{'city': 'San Diego', 'condition': 'good', 'id': 1, 'price': 18.0, 'size': 'M', 'status': 'available', 'title': 'Blue denim jacket'}, {'city': 'San Diego', 'condition': 'fair', 'id': 2, 'price': 25.0...</msg>
+<msg time="2026-12-26T22:29:35.289414" level="INFO">${api_listings} = [{'city': 'San Diego', 'condition': 'good', 'id': 1, 'price': 18.0, 'size': 'M', 'status': 'available', 'title': 'Blue denim jacket'}, {'city': 'San Diego', 'condition': 'fair', 'id': 2, 'price': 25.0...</msg>
 <var>${api_listings}</var>
-<status status="PASS" start="2026-12-26T19:53:04.967422" elapsed="0.005188"/>
+<status status="PASS" start="2026-12-26T22:29:35.285457" elapsed="0.003970"/>
 </kw>
 <kw name="Should Not Be Empty" owner="BuiltIn">
-<msg time="2026-12-26T19:53:04.973041" level="INFO">Length is 2.</msg>
+<msg time="2026-12-26T22:29:35.289846" level="INFO">Length is 2.</msg>
 <arg>${api_listings}</arg>
 <doc>Verifies that the given item is not empty.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.972832" elapsed="0.000239"/>
+<status status="PASS" start="2026-12-26T22:29:35.289550" elapsed="0.000328"/>
 </kw>
 <for flavor="IN">
 <iter>
@@ -499,170 +499,170 @@
 <arg>${item}</arg>
 <arg>city</arg>
 <doc>Fails if `key` is not found from `dictionary`.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.973370" elapsed="0.000096"/>
+<status status="PASS" start="2026-12-26T22:29:35.290130" elapsed="0.000090"/>
 </kw>
 <kw name="Dictionary Should Contain Key" owner="Collections">
 <arg>${item}</arg>
 <arg>condition</arg>
 <doc>Fails if `key` is not found from `dictionary`.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.973523" elapsed="0.000068"/>
+<status status="PASS" start="2026-12-26T22:29:35.290275" elapsed="0.000067"/>
 </kw>
 <kw name="Dictionary Should Contain Key" owner="Collections">
 <arg>${item}</arg>
 <arg>id</arg>
 <doc>Fails if `key` is not found from `dictionary`.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.973642" elapsed="0.000061"/>
+<status status="PASS" start="2026-12-26T22:29:35.290389" elapsed="0.000059"/>
 </kw>
 <kw name="Dictionary Should Contain Key" owner="Collections">
 <arg>${item}</arg>
 <arg>price</arg>
 <doc>Fails if `key` is not found from `dictionary`.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.973754" elapsed="0.000062"/>
+<status status="PASS" start="2026-12-26T22:29:35.290495" elapsed="0.000061"/>
 </kw>
 <kw name="Dictionary Should Contain Key" owner="Collections">
 <arg>${item}</arg>
 <arg>size</arg>
 <doc>Fails if `key` is not found from `dictionary`.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.973863" elapsed="0.000057"/>
+<status status="PASS" start="2026-12-26T22:29:35.290605" elapsed="0.000061"/>
 </kw>
 <kw name="Dictionary Should Contain Key" owner="Collections">
 <arg>${item}</arg>
 <arg>status</arg>
 <doc>Fails if `key` is not found from `dictionary`.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.973963" elapsed="0.000057"/>
+<status status="PASS" start="2026-12-26T22:29:35.290711" elapsed="0.000060"/>
 </kw>
 <kw name="Dictionary Should Contain Key" owner="Collections">
 <arg>${item}</arg>
 <arg>title</arg>
 <doc>Fails if `key` is not found from `dictionary`.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.974066" elapsed="0.000066"/>
+<status status="PASS" start="2026-12-26T22:29:35.290815" elapsed="0.000059"/>
 </kw>
 <kw name="Should Be True" owner="BuiltIn">
 <arg>isinstance($item["city"], str)</arg>
 <doc>Fails if the given condition is not true.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.974188" elapsed="0.000284"/>
+<status status="PASS" start="2026-12-26T22:29:35.290932" elapsed="0.000344"/>
 </kw>
 <kw name="Should Be True" owner="BuiltIn">
 <arg>isinstance($item["condition"], str)</arg>
 <doc>Fails if the given condition is not true.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.974540" elapsed="0.000321"/>
+<status status="PASS" start="2026-12-26T22:29:35.291358" elapsed="0.000314"/>
 </kw>
 <kw name="Should Be True" owner="BuiltIn">
 <arg>type($item["id"]) is int</arg>
 <doc>Fails if the given condition is not true.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.974983" elapsed="0.000192"/>
+<status status="PASS" start="2026-12-26T22:29:35.292982" elapsed="0.000225"/>
 </kw>
 <kw name="Should Be True" owner="BuiltIn">
 <arg>type($item["price"]) in (int, float) and $item["price"] &gt;= 0</arg>
 <doc>Fails if the given condition is not true.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.975287" elapsed="0.000231"/>
+<status status="PASS" start="2026-12-26T22:29:35.293282" elapsed="0.000244"/>
 </kw>
 <kw name="Should Be True" owner="BuiltIn">
 <arg>isinstance($item["size"], str)</arg>
 <doc>Fails if the given condition is not true.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.975578" elapsed="0.000143"/>
+<status status="PASS" start="2026-12-26T22:29:35.293597" elapsed="0.000291"/>
 </kw>
 <kw name="Should Be True" owner="BuiltIn">
 <arg>isinstance($item["status"], str) and ($item["status"] == "available" or $item["status"] == "sold")</arg>
 <doc>Fails if the given condition is not true.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.975781" elapsed="0.000183"/>
+<status status="PASS" start="2026-12-26T22:29:35.293956" elapsed="0.000211"/>
 </kw>
 <kw name="Should Be True" owner="BuiltIn">
 <arg>isinstance($item["title"], str)</arg>
 <doc>Fails if the given condition is not true.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.976023" elapsed="0.000676"/>
+<status status="PASS" start="2026-12-26T22:29:35.294234" elapsed="0.000167"/>
 </kw>
 <var name="${item}">{'city': 'San Diego', 'condition': 'good', 'id': 1, 'price': 18.0, 'size': 'M', 'status': 'available', 'title': 'Blue denim jacket'}</var>
-<status status="PASS" start="2026-12-26T19:53:04.973306" elapsed="0.003441"/>
+<status status="PASS" start="2026-12-26T22:29:35.290066" elapsed="0.004356"/>
 </iter>
 <iter>
 <kw name="Dictionary Should Contain Key" owner="Collections">
 <arg>${item}</arg>
 <arg>city</arg>
 <doc>Fails if `key` is not found from `dictionary`.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.977007" elapsed="0.000120"/>
+<status status="PASS" start="2026-12-26T22:29:35.294553" elapsed="0.000078"/>
 </kw>
 <kw name="Dictionary Should Contain Key" owner="Collections">
 <arg>${item}</arg>
 <arg>condition</arg>
 <doc>Fails if `key` is not found from `dictionary`.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.977195" elapsed="0.000084"/>
+<status status="PASS" start="2026-12-26T22:29:35.294686" elapsed="0.000067"/>
 </kw>
 <kw name="Dictionary Should Contain Key" owner="Collections">
 <arg>${item}</arg>
 <arg>id</arg>
 <doc>Fails if `key` is not found from `dictionary`.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.977337" elapsed="0.000151"/>
+<status status="PASS" start="2026-12-26T22:29:35.294802" elapsed="0.000059"/>
 </kw>
 <kw name="Dictionary Should Contain Key" owner="Collections">
 <arg>${item}</arg>
 <arg>price</arg>
 <doc>Fails if `key` is not found from `dictionary`.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.977585" elapsed="0.000131"/>
+<status status="PASS" start="2026-12-26T22:29:35.294907" elapsed="0.000055"/>
 </kw>
 <kw name="Dictionary Should Contain Key" owner="Collections">
 <arg>${item}</arg>
 <arg>size</arg>
 <doc>Fails if `key` is not found from `dictionary`.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.977782" elapsed="0.000083"/>
+<status status="PASS" start="2026-12-26T22:29:35.295006" elapsed="0.000053"/>
 </kw>
 <kw name="Dictionary Should Contain Key" owner="Collections">
 <arg>${item}</arg>
 <arg>status</arg>
 <doc>Fails if `key` is not found from `dictionary`.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.977928" elapsed="0.000073"/>
+<status status="PASS" start="2026-12-26T22:29:35.295100" elapsed="0.000054"/>
 </kw>
 <kw name="Dictionary Should Contain Key" owner="Collections">
 <arg>${item}</arg>
 <arg>title</arg>
 <doc>Fails if `key` is not found from `dictionary`.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.978051" elapsed="0.000063"/>
+<status status="PASS" start="2026-12-26T22:29:35.295195" elapsed="0.000053"/>
 </kw>
 <kw name="Should Be True" owner="BuiltIn">
 <arg>isinstance($item["city"], str)</arg>
 <doc>Fails if the given condition is not true.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.978170" elapsed="0.000231"/>
+<status status="PASS" start="2026-12-26T22:29:35.295330" elapsed="0.000209"/>
 </kw>
 <kw name="Should Be True" owner="BuiltIn">
 <arg>isinstance($item["condition"], str)</arg>
 <doc>Fails if the given condition is not true.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.978478" elapsed="0.000202"/>
+<status status="PASS" start="2026-12-26T22:29:35.295607" elapsed="0.000161"/>
 </kw>
 <kw name="Should Be True" owner="BuiltIn">
 <arg>type($item["id"]) is int</arg>
 <doc>Fails if the given condition is not true.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.978764" elapsed="0.000199"/>
+<status status="PASS" start="2026-12-26T22:29:35.295830" elapsed="0.000150"/>
 </kw>
 <kw name="Should Be True" owner="BuiltIn">
 <arg>type($item["price"]) in (int, float) and $item["price"] &gt;= 0</arg>
 <doc>Fails if the given condition is not true.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.979031" elapsed="0.000286"/>
+<status status="PASS" start="2026-12-26T22:29:35.296040" elapsed="0.000171"/>
 </kw>
 <kw name="Should Be True" owner="BuiltIn">
 <arg>isinstance($item["size"], str)</arg>
 <doc>Fails if the given condition is not true.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.979413" elapsed="0.000215"/>
+<status status="PASS" start="2026-12-26T22:29:35.296269" elapsed="0.000332"/>
 </kw>
 <kw name="Should Be True" owner="BuiltIn">
 <arg>isinstance($item["status"], str) and ($item["status"] == "available" or $item["status"] == "sold")</arg>
 <doc>Fails if the given condition is not true.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.979702" elapsed="0.000216"/>
+<status status="PASS" start="2026-12-26T22:29:35.296688" elapsed="0.000221"/>
 </kw>
 <kw name="Should Be True" owner="BuiltIn">
 <arg>isinstance($item["title"], str)</arg>
 <doc>Fails if the given condition is not true.</doc>
-<status status="PASS" start="2026-12-26T19:53:04.979986" elapsed="0.000164"/>
+<status status="PASS" start="2026-12-26T22:29:35.296983" elapsed="0.000172"/>
 </kw>
 <var name="${item}">{'city': 'San Diego', 'condition': 'fair', 'id': 2, 'price': 25.0, 'size': '9', 'status': 'sold', 'title': 'Black sneakers'}</var>
-<status status="PASS" start="2026-12-26T19:53:04.976932" elapsed="0.003238"/>
+<status status="PASS" start="2026-12-26T22:29:35.294508" elapsed="0.002668"/>
 </iter>
 <var>${item}</var>
 <value>@{api_listings}</value>
-<status status="PASS" start="2026-12-26T19:53:04.973173" elapsed="0.007017"/>
+<status status="PASS" start="2026-12-26T22:29:35.289942" elapsed="0.007253"/>
 </for>
-<status status="PASS" start="2026-12-26T19:53:04.967046" elapsed="0.013345"/>
+<status status="PASS" start="2026-12-26T22:29:35.285137" elapsed="0.012169"/>
 </test>
-<status status="PASS" start="2026-12-26T19:53:04.722861" elapsed="0.258051"/>
+<status status="PASS" start="2026-12-26T22:29:34.040544" elapsed="1.257148"/>
 </suite>
 <statistics>
 <total>
