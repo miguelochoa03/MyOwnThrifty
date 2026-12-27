@@ -1,17 +1,16 @@
-# Test runs
+# MyOwnThrifty.com Test Runs
 
-## 2026-12-26
+## 2026-12-26 Robot Framework
 
-Command: `robot --pythonpath tests/robot tests/robot/listings.robot`
-API: `GET /listings` on PostgreSQL
+Command: `robot listings.robot`
 Result: 5 passed, 0 failed
 
-| Case | Requirement | Result |
-| --- | --- | --- |
-| TC-1 GET Listings With No Login | REQ-1 | Pass |
-| TC-1 Confirm Every Listing Returned Is In Database | REQ-1 | Pass |
-| TC-1 Confirm API Did Not Leave Out A Row In Database | REQ-1 | Pass |
-| TC-1 GET Listings Returns Required Fields | REQ-1 | Pass |
-| TC-2 Listing Fields Have Required Types And Values | REQ-2 | Pass |
+## -- Cucumber
 
-Defects opened: none
+Command: 
+Result: 
+
+## -- Jasmine
+
+Command: 
+Result: 

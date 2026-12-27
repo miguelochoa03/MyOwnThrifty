@@ -60,7 +60,8 @@ MyOwnThrifty/
       listings.robot                TC-1 and TC-2
       db_listings.py                Reads listings from PostgreSQL
     typescript/
-      cucumber/                     Same API checks, not started
+      cucumber/
+        package.json                Node packages for Cucumber
       jasmine/                      Same API checks, not started
   docs/
     requirements.md
@@ -115,7 +116,7 @@ Start PostgreSQL and the API first. Then, from the project root:
 
 ```bash
 source .venv/bin/activate
-robot --pythonpath tests/robot tests/robot/listings.robot
+robot tests/robot/
 ```
 
 ## CI/CD with GitHub Actions

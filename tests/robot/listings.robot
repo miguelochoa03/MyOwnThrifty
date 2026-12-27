@@ -1,7 +1,7 @@
 *** Settings ***
 Library     RequestsLibrary
 Library     Collections
-Library     db_listings.py
+Library     python_scripts/db_listings.py
 
 *** Variables ***
 ${BASE_URL}     http://127.0.0.1:5000
