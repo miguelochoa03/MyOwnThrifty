@@ -15,8 +15,3 @@ Result: 5 passed, 0 failed
 | TC-2 Listing Fields Have Required Types And Values | REQ-2 | Pass |
 
 Defects opened: none
-
-Evidence:
-- `docs/test-reports/2026-12-26/report.html`
-- `docs/test-reports/2026-12-26/log.html`
-- `docs/test-reports/2026-12-26/output.xml`
