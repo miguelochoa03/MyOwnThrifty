@@ -6,3 +6,4 @@ alembic
 gunicorn
 ruff
 robotframework
+robotframework-requests

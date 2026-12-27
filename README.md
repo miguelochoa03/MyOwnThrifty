@@ -1,3 +1,41 @@
+# Plans
+
+You are building MyOwnThrifty.com, a local online thrift board. People will sign in, post clothes with a photo, and browse listings. You will build the website, the API, the tests, and later the cloud deploy, one requirement at a time.
+
+The folders stay split the whole way:
+
+docs/ is what the site must do, and how you prove it
+frontend/ is the React website people see
+backend/ is the Flask API and the database
+tests/ is the automated checks
+The whole path
+1. Write the plan. In docs/requirements.md, number what the site must do: REQ-1, REQ-2, and so on. In docs/test-protocol.md, write the matching check for each one: TC-1, TC-2. Nothing is coded yet.
+
+2. Set up the machine. In Ubuntu, create the Python virtual environment and install requirements.txt. This is preparation, not the website.
+
+3. Start the local services. Docker Compose will run PostgreSQL, which stores listings, and MinIO, which stores photos the same way Amazon S3 will.
+
+4. Build the API. In backend/, Flask answers requests with JSON: list listings, get one listing, create a listing. Alembic records database table changes. The API does not draw pages.
+
+5. Build the website. In frontend/, React and TypeScript draw the screens. Vite turns that code into HTML, CSS, and JavaScript. The screens ask the Flask API for data.
+
+6. Add accounts, then photos. Sign-in comes before posting is open to more than one person. Only the person who posted a listing can mark it sold or delete it. Photos go through the storage that MinIO provides locally.
+
+7. Automate the checks as you go. After a screen works, add a Robot Framework test in tests/robot/ for that TC-. Some tests use the Selenium library. Others use the Playwright library. Later, add a second TypeScript suite in tests/typescript/ for a few of the same cases.
+
+8. Let GitHub run the tests. A workflow in .github/workflows/ runs the checks on every push and saves the reports. A red failure means you investigate. If the app is wrong, you write a defect in docs/defects/.
+
+9. Put it on the cloud. After the site works locally and the tests pass, package the API in Docker, deploy it to AWS, and point MyOwnThrifty.com at it. The React site, the API, and the database are the same ones you built locally. AWS is where they run for other people.
+
+Payments, chat, and shipping stay after that first release.
+
+How one feature moves
+For each requirement, the order is always the same: write the REQ, write the TC, build the API piece, build the screen, add the automated test, then go to the next requirement. You do not build the whole website and add tests at the end.
+
+
+
+
+
 # MyOwnThrifty
 
 MyOwnThrifty.com is a local online thrift board. People create an account, post clothes they want to sell or give away, and other people browse those posts. The first release stays in one area and uses local pickup. Payments, chat, and shipping are separate products and come after this release.
@@ -150,3 +188,60 @@ pip install -r requirements.txt
 ```
 
 Copy `.env.example` to `.env` and keep `.env` out of Git. The Flask, Vite, and Docker Compose commands will go here after those files exist.
+
+## Start the database
+
+PostgreSQL has to be running before the API. Run these in Ubuntu. `sudo` will ask for your Ubuntu password.
+
+```bash
+sudo service postgresql start
+sudo service postgresql status
+```
+
+The status should say the server is online.
+
+The first time only, create the local user and database. Use lowercase `-u`:
+
+```bash
+sudo -u postgres psql
+```
+
+At the `postgres=#` prompt:
+
+```sql
+CREATE USER myownthrifty WITH PASSWORD 'choose-a-local-password';
+CREATE DATABASE myownthrifty OWNER myownthrifty;
+\q
+```
+
+Put the same password in `.env`. Do not commit `.env`.
+
+```text
+DATABASE_URL=postgresql+psycopg://myownthrifty:YOUR_PASSWORD@localhost:5432/myownthrifty
+```
+
+If the user or database already exists, skip the create step. Check with:
+
+```bash
+sudo -u postgres psql -c "\du" -c "\l"
+```
+
+## Start the API
+
+Run these in Ubuntu. Leave this terminal open while you test. Stop the API with Ctrl+C.
+
+```bash
+cd "/mnt/c/Users/Anthony/!projects/MyOwnThrifty"
+source .venv/bin/activate
+pip install -r requirements.txt
+cd backend
+python app.py
+```
+
+The API listens at http://127.0.0.1:5000. Check the listings with:
+
+```bash
+curl -s http://127.0.0.1:5000/listings
+```
+
+Start PostgreSQL first. The first API start creates the `listing` table in PostgreSQL and adds the sample listings if the table is empty. No account is required.
